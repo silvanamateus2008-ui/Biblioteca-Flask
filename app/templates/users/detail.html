@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Usuario {{ user.nombre }}{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <table class="table table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ user.id }}</td>
+        </tr>
+        <tr>
+            <th>Nombre</th>
+            <td>{{ user.nombre }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ user.email }}</td>
+        </tr>
+        <tr>
+            <th>Creado en</th>
+            <td>{{ user.creado_en }}</td>
+        </tr>
+    </table>
+
+    <div class="d-flex justify-content-between">
+        <a href="{{ url_for('user.edit', id=user.id) }}" class="btn btn-primary btn-sm mb-1">
+            <i class="bi bi-pencil-square"></i>
+        </a>
+
+        <a href="{{ url_for('user.delete', id=user.id) }}" class="btn btn-danger btn-sm mb-1">
+            <i class="bi bi-trash"></i>
+        </a>
+    </div>
+
+    <h2 class="text-center">Código QR</h2>
+
+    <div class="text-center">
+        <img src="{{ url_for('user.generate_qr', id=user.id) }}" alt="QR Code" class="img-fluid">
+    </div>
+
+</div>
+{% endblock %}

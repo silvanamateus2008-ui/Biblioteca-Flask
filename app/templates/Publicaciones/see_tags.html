@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0">🏷 Etiquetas de la publicación</h4>
+        </div>
+
+        <div class="card-body">
+            <h5><strong>{{ publicacion.titulo }}</strong></h5>
+            <hr>
+
+            {% if publicacion.etiquetas %}
+                {% for et in publicacion.etiquetas %}
+                    <div class="d-inline-block me-2 mb-2">
+                        <span class="badge bg-secondary fs-6">{{ et.nombre }}</span>
+                        <a href="{{ url_for('publicacion.by_etiqueta', etiqueta_id=et.id) }}" class="btn btn-sm btn-outline-primary ms-1" title="Ver publicaciones con esta etiqueta">📄</a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-muted">Esta publicación no tiene etiquetas</p>
+            {% endif %}
+        </div>
+
+        <div class="card-footer text-end">
+            <a href="{{ url_for('publicacion.index') }}" class="btn btn-secondary">
+                ⬅ Volver a Publicaciones
+            </a>
+            <a href="{{ url_for('etiqueta.index') }}" class="btn btn-secondary ms-2">
+                ⬅ Volver a Etiquetas
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

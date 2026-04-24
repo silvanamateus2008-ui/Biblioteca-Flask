@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Etiquetas{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3"> Etiquetas</h2>
+
+    <a href="{{ url_for('etiqueta.add') }}" class="btn btn-primary mb-3">
+         Nueva Etiqueta
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Slug</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for etiqueta in data %}
+            <tr>
+                <td>{{ etiqueta.id }}</td>
+                <td>{{ etiqueta.nombre }}</td>
+                <td>{{ etiqueta.slug }}</td>
+
+                <td>
+                    <a href="{{ url_for('etiqueta.detail', id=etiqueta.id) }}" class="btn btn-success btn-sm">👁</a>
+                    <a href="{{ url_for('etiqueta.edit', id=etiqueta.id) }}" class="btn btn-primary btn-sm">✏️</a>
+                    <a href="{{ url_for('etiqueta.delete', id=etiqueta.id) }}" class="btn btn-danger btn-sm">🗑</a>
+                    <a href="{{ url_for('publicacion.by_etiqueta', etiqueta_id=etiqueta.id) }}" class="btn btn-info btn-sm" title="Ver publicaciones">📄</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

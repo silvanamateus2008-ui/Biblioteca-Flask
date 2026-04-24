@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Detalle Publicación{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3"> Detalle de la Publicación</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ publicacion.id }}</td>
+        </tr>
+        <tr>
+            <th>Título</th>
+            <td>{{ publicacion.titulo }}</td>
+        </tr>
+        <tr>
+            <th>Contenido</th>
+            <td>{{ publicacion.contenido }}</td>
+        </tr>
+        <tr>
+            <th>ID Usuario</th>
+            <td>{{ publicacion.usuario_id }}</td>
+        </tr>
+        <tr>
+            <th>Etiquetas</th>
+            <td>
+                {% for etiqueta in publicacion.etiquetas %}
+                    <span class="badge bg-secondary">{{ etiqueta.nombre }}</span>
+                {% else %}
+                    <span class="text-muted">Sin etiquetas</span>
+                {% endfor %}
+            </td>
+        </tr>
+    </table>
+
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('publicacion.edit', id=publicacion.id) }}" class="btn btn-primary">Editar</a>
+        <a href="{{ url_for('publicacion.delete', id=publicacion.id) }}" class="btn btn-danger">Eliminar</a>
+        <a href="{{ url_for('publicacion.index') }}" class="btn btn-secondary">Volver</a>
+    </div>
+
+</div>
+
+{% endblock %}

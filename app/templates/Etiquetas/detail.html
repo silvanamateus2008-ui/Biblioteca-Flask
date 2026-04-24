@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Detalle Etiqueta{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">🏷️ Detalle de la Etiqueta</h2>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>ID</th>
+            <td>{{ etiqueta.id }}</td>
+        </tr>
+        <tr>
+            <th>Nombre</th>
+            <td>{{ etiqueta.nombre }}</td>
+        </tr>
+        <tr>
+            <th>Slug</th>
+            <td>{{ etiqueta.slug }}</td>
+        </tr>
+    </table>
+
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('publicacion.by_etiqueta', etiqueta_id=etiqueta.id) }}" class="btn btn-info">Ver Publicaciones</a>
+        <a href="{{ url_for('etiqueta.edit', id=etiqueta.id) }}" class="btn btn-primary">Editar</a>
+        <a href="{{ url_for('etiqueta.delete', id=etiqueta.id) }}" class="btn btn-danger">Eliminar</a>
+        <a href="{{ url_for('etiqueta.index') }}" class="btn btn-secondary">Volver</a>
+    </div>
+
+</div>
+
+{% endblock %}

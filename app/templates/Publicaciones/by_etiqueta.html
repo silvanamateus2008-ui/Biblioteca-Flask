@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Publicaciones con Etiqueta: {{ etiqueta.nombre }}{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3"> Publicaciones con Etiqueta: {{ etiqueta.nombre }}</h2>
+
+    <a href="{{ url_for('publicacion.index') }}" class="btn btn-secondary mb-3">
+         Volver a Publicaciones
+    </a>
+    <a href="{{ url_for('etiqueta.index') }}" class="btn btn-secondary mb-3">
+         Volver a Etiquetas
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Contenido</th>
+                <th>ID Usuario</th>
+                <th>Etiquetas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for pub in publicaciones %}
+            <tr>
+                <td>{{ pub.id }}</td>
+                <td>{{ pub.titulo }}</td>
+                <td>{{ pub.contenido[:50] }}...</td>
+                <td>{{ pub.usuario_id }}</td>
+                <td>
+                    {% for et in pub.etiquetas %}
+                        <span class="badge bg-secondary">{{ et.nombre }}</span>
+                    {% else %}
+                        <span class="text-muted">Sin etiquetas</span>
+                    {% endfor %}
+                </td>
+
+                <td>
+                    <a href="{{ url_for('publicacion.detail', id=pub.id) }}" class="btn btn-success btn-sm">👁</a>
+                    <a href="{{ url_for('publicacion.edit', id=pub.id) }}" class="btn btn-primary btn-sm">✏️</a>
+                    <a href="{{ url_for('publicacion.delete', id=pub.id) }}" class="btn btn-danger btn-sm">🗑</a>
+                    <a href="{{ url_for('publicacion.ver_etiquetas', id=pub.id) }}" class="btn btn-info btn-sm" title="Ver etiquetas">🏷</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Agregar Perfil{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3"> Agregar Perfil</h2>
+
+    <form method="POST">
+
+        <!-- Bio -->
+        <div class="mb-3">
+            <label class="form-label">Bio</label>
+            <textarea name="bio" class="form-control" required></textarea>
+        </div>
+
+        <!-- Usuario ID -->
+        <div class="mb-3">
+            <label class="form-label">ID Usuario</label>
+            <input type="number" name="usuario_id" class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary">Guardar</button>
+        <a href="{{ url_for('perfil.index') }}" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
